@@ -21,3 +21,7 @@ backend/chroma_db_*/
 
 # Cache
 .cache/
+
+start.txt
+test.py
+users.json
