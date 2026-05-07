@@ -1,6 +1,6 @@
 # FinSolve — RAG-Based Role-Access Enterprise Chatbot
 
-An enterprise-grade Retrieval-Augmented Generation (RAG) chatbot built over the [Codebasics FinSol dataset](https://codebasics.io/) — a structured dataset simulating real HR, finance, engineering, and marketing data, segmented by organizational role.
+A secure role-based Retrieval-Augmented Generation (RAG) chatbot built over the [Codebasics FinSol dataset](https://codebasics.io/) — a structured dataset simulating real HR, finance, engineering, and marketing data, segmented by organizational role.
 
 Users authenticate, receive a JWT, and ask questions. The system retrieves only from documents that their role is permitted to see, then generates a grounded answer using LLaMA-3.3-70B via Groq.
 
@@ -202,9 +202,7 @@ uvicorn main:app --reload
 
 ---
 
-## My Contributions
-
-This was a team project. My ownership:
+## Implementation Highlights
 
 **`rag_engine.py`**
 - Two-layer RBAC enforcement (`enforce_rbac()`)
@@ -224,3 +222,21 @@ This was a team project. My ownership:
 - Account lockout with exponential backoff
 - 24-hour failed-attempt counter reset
 - Absolute session expiry
+
+
+
+## Future Improvements
+
+- Add automated RAG evaluation pipeline for retrieval recall, answer accuracy, and hallucination tracking
+
+- Introduce multi-tenant document isolation with organization-level RBAC
+
+- Add conversational memory and session-aware context handling
+
+- Integrate API rate limiting and request-level abuse protection
+
+- Add Docker-based deployment and cloud hosting support
+
+- Build a lightweight frontend dashboard for document upload and querying
+
+- Extend observability with request logging, retrieval tracing, and latency monitoring
